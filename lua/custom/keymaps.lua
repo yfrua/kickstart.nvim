@@ -61,8 +61,11 @@ vim.keymap.set('n', '<C-t>', function()
   vim.cmd 'vertical resize 80'
 end, { desc = 'Open [T]erminal on right' })
 
--- Terminal mode escape
+-- Escape for terminal and insert mode
 vim.keymap.set('t', 'jk', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
-
--- Insert mode escape
 vim.keymap.set('i', 'jk', '<Esc>', { desc = 'Use jk in input mode as Esc' })
+
+-- Switch between buffers
+vim.keymap.set('n', '<C-Tab>', ':bnext<CR>', opts)
+vim.keymap.set('n', '<S-Tab>', ':bprevious<CR>', opts)
+
